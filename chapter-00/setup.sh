@@ -25,13 +25,19 @@ helmfile -f bookinfo-app/productpage/helmfile.yaml apply --set env.loggedIn=true
 helmfile -f bookinfo-app/ratings/helmfile.yaml apply
 helmfile -f bookinfo-app/reviews/helmfile.yaml apply
 
-# Ingress の作成
-echo "Deploying Ingress..."
-helmfile -f chapter-00/ingress/productpage/helmfile.yaml apply
+# Gateway API のカスタムリソース定義の作成
+echo "Deploying Gateway API CRDs..."
+CRD_VERSION=1.5.1
+kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v${CRD_VERSION}/standard-install.yaml
 
 # Nginx Gateway Controller の作成
 echo "Deploying Nginx Gateway Controller..."
+kubectl apply --server-side -f https://raw.githubusercontent.com/nginx/nginx-gateway-fabric/v2.6.3/deploy/crds.yaml
 helmfile -f chapter-00/nginx/helmfile.yaml apply
+
+# HTTPRoute の作成
+echo "Deploying HTTPRoute..."
+helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply
 
 # Prometheus の作成
 echo "Deploying Prometheus..."

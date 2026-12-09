@@ -26,34 +26,44 @@ helmfile -f bookinfo-app/ratings/helmfile.yaml apply
 helmfile -f bookinfo-app/reviews/helmfile.yaml apply
 ```
 
-4. Ingress を作成する。
+4. Gateway API のカスタムリソース定義を作成する。
 
 ```bash:ターミナル
-helmfile -f chapter-00/ingress/productpage/helmfile.yaml apply
+CRD_VERSION=1.5.1
+
+kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v${CRD_VERSION}/standard-install.yaml
 ```
 
 5. Nginx Gateway Controller を作成する。
 
 ```bash:ターミナル
+kubectl apply --server-side -f https://raw.githubusercontent.com/nginx/nginx-gateway-fabric/v2.6.3/deploy/crds.yaml
+
 helmfile -f chapter-00/nginx/helmfile.yaml apply
 ```
 
-6. Prometheus を作成する。
+6. HTTPRoute を作成する。
+
+```bash:ターミナル
+helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply
+```
+
+7. Prometheus を作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-00/prometheus/helmfile.yaml apply
 ```
 
-7. Prometheus のダッシュボードに接続する。ブラウザから、Prometheus (`http://localhost:20001`) に接続する。
+8. Prometheus のダッシュボードに接続する。ブラウザから、Prometheus (`http://localhost:20001`) に接続する。
 
 ```bash:ターミナル
 kubectl port-forward svc/prometheus-server -n prometheus 9090:9090
 ```
 
-8. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続する。
+9. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続する。
 
 ```bash:ターミナル
-kubectl port-forward svc/ingress-nginx-controller -n ingress-nginx 9080:9080
+kubectl port-forward svc/nginx-gateway-nginx -n nginx-gateway 9080:9080
 ```
 
 ## 掃除
