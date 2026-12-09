@@ -12,6 +12,8 @@ cni:
   ambient:
     enabled: true
 
+hub: docker.io/istio
+
 resources:
   requests:
     cpu: 50m

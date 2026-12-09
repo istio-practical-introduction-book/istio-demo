@@ -8,6 +8,8 @@ affinity:
               values:
                 - app
 
+hub: docker.io/istio
+
 imagePullPolicy: IfNotPresent
 
 revision: 1-30-0

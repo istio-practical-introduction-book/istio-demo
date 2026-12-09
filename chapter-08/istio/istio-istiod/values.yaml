@@ -11,6 +11,7 @@ affinity:
 autoscaleMin: 2
 
 global:
+  hub: docker.io/istio
   tag: 1.30.0
   imagePullPolicy: IfNotPresent
   defaultPodDisruptionBudget:
