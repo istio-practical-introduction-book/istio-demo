@@ -33,6 +33,9 @@ minikube start \
   --cpus ${CPU} \
   --memory ${MEMORY}
 
+# CPU の取り合いでも kube-apiserver や etcd が応答できるように、コントロールプレーン Node の CPU の重みを上げる
+docker update --cpu-shares 4096 istio-demo
+
 echo "Labeling node ..."
 
 # ワーカーNode にラベルを設定
