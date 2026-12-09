@@ -72,9 +72,9 @@ helmfile -f chapter-08/grafana/grafana/helmfile.yaml apply
 echo "Deploying Kiali..."
 helmfile -f chapter-08/kiali/helmfile.yaml apply
 
-# Minio の作成
-echo "Deploying Minio..."
-helmfile -f chapter-08/minio/helmfile.yaml apply
+# RustFS の作成
+echo "Deploying RustFS..."
+helmfile -f chapter-08/rustfs/helmfile.yaml apply
 
 # Grafana Loki の作成
 echo "Deploying Grafana Loki..."

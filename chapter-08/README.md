@@ -120,10 +120,10 @@ helmfile -f chapter-08/grafana/grafana/helmfile.yaml apply
 helmfile -f chapter-08/kiali/helmfile.yaml apply
 ```
 
-15. Minio を作成する。
+15. RustFS を作成する。
 
 ```bash:ターミナル
-helmfile -f chapter-08/minio/helmfile.yaml apply
+helmfile -f chapter-08/rustfs/helmfile.yaml apply
 ```
 
 16. Grafana Loki を作成する。
