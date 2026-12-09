@@ -81,7 +81,7 @@ helmfile -f chapter-08/bookinfo-app/ratings-istio/helmfile.yaml apply
 
 helmfile -f chapter-08/bookinfo-app/reviews-istio/helmfile.yaml apply
 
-helmfile -f chapter-08/bookinfo-app/share-istio/helmfile.yaml apply
+helmfile -f chapter-08/bookinfo-app/shared-istio/helmfile.yaml apply
 ```
 
 9. Kubernetes Pod をロールアウトし、Bookinfo アプリケーションの Pod に `istio-proxy` をインジェクションする。
