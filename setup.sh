@@ -14,7 +14,7 @@ echo "Starting minikube..."
 KUBERNETES_VERSION=1.35.1
 
 # コントロールプレーンを含む Node 数
-NODE_COUNT=8
+NODE_COUNT=7
 
 # 7 コア
 CPU=7
@@ -59,10 +59,6 @@ kubectl label node istio-demo-m06 node.kubernetes.io/nodegroup=system --overwrit
 # istio-demo-m07 (system Node 2)
 kubectl label node istio-demo-m07 node.kubernetes.io/nodegroup=system --overwrite \
   && kubectl label node istio-demo-m07 node-role.kubernetes.io/worker=worker --overwrite
-
-# istio-demo-m08 (system Node 3)
-kubectl label node istio-demo-m08 node.kubernetes.io/nodegroup=system --overwrite \
-  && kubectl label node istio-demo-m08 node-role.kubernetes.io/worker=worker --overwrite
 
 echo "Getting nodes..."
 # Node の確認

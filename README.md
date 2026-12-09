@@ -50,7 +50,7 @@ $ mise install
 KUBERNETES_VERSION=1.35.1
 
 # コントロールプレーンを含むNode数
-NODE_COUNT=8
+NODE_COUNT=7
 
 # 7コア
 CPU=7
@@ -95,10 +95,6 @@ kubectl label node istio-demo-m06 node.kubernetes.io/nodegroup=system --overwrit
 # istio-demo-m07 (system Node 2)
 kubectl label node istio-demo-m07 node.kubernetes.io/nodegroup=system --overwrite \
   && kubectl label node istio-demo-m07 node-role.kubernetes.io/worker=worker --overwrite
-
-# istio-demo-m08 (system Node 3)
-kubectl label node istio-demo-m08 node.kubernetes.io/nodegroup=system --overwrite \
-  && kubectl label node istio-demo-m08 node-role.kubernetes.io/worker=worker --overwrite
 ```
 
 4. Node を確認する。
@@ -113,5 +109,4 @@ istio-demo-m04   Ready    worker          42h   v1.32.0
 istio-demo-m05   Ready    worker          42h   v1.32.0
 istio-demo-m06   Ready    worker          42h   v1.32.0
 istio-demo-m07   Ready    worker          42h   v1.32.0
-istio-demo-m08   Ready    worker          37s   v1.32.0
 ```
