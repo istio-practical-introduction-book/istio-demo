@@ -34,7 +34,6 @@ kube-state-metrics:
                 operator: In
                 values:
                   - system
-  replicas: 2
   resources:
     requests:
       cpu: 50m
