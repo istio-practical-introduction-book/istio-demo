@@ -39,9 +39,5 @@ helmfile -f chapter-00/nginx/helmfile.yaml apply
 echo "Deploying HTTPRoute..."
 helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply
 
-# Prometheus の作成
-echo "Deploying Prometheus..."
-helmfile -f chapter-00/prometheus/helmfile.yaml apply
-
 echo "Setup Chapter 1 completed successfully!"
 exit 0

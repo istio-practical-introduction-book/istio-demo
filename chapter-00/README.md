@@ -48,19 +48,7 @@ helmfile -f chapter-00/nginx/helmfile.yaml apply
 helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply
 ```
 
-7. Prometheus を作成する。
-
-```bash:ターミナル
-helmfile -f chapter-00/prometheus/helmfile.yaml apply
-```
-
-8. Prometheus のダッシュボードに接続する。ブラウザから、Prometheus (`http://localhost:9090`) に接続する。
-
-```bash:ターミナル
-kubectl port-forward svc/prometheus-server -n prometheus 9090:9090
-```
-
-9. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続する。
+7. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続する。
 
 ```bash:ターミナル
 kubectl port-forward svc/nginx-gateway-nginx -n nginx-gateway 9080:9080
