@@ -176,7 +176,7 @@ Attributes:
     ...
 ```
 
-21. Prometheus、Grafana、Kiali のダッシュボードに接続する。ブラウザから、Prometheus (`http://localhost:20001`) 、Grafana (`http://localhost:8000`) 、Kiali (`http://localhost:20001`) に接続する。
+21. Prometheus、Grafana、Kiali のダッシュボードに接続する。ブラウザから、Prometheus (`http://localhost:9090`) 、Grafana (`http://localhost:3000`) 、Kiali (`http://localhost:20001`) に接続する。
 
 ```bash:ターミナル
 kubectl port-forward svc/prometheus-server -n prometheus 9090:9090 & \
@@ -190,7 +190,7 @@ kubectl port-forward svc/prometheus-server -n prometheus 9090:9090 & \
 kubectl port-forward svc/istio-ingressgateway -n istio-ingress 8080:8080 9080:9080
 ```
 
-23. `http://localhost:8000` から、Grafana のダッシュボードに接続する。
+23. `http://localhost:3000` から、Grafana のダッシュボードに接続する。
 
 ```bash:ターミナル
 kubectl port-forward svc/grafana -n grafana 3000:80
