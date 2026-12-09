@@ -56,7 +56,7 @@ image:
 command:
   name: otelcol-contrib
 
-replicaCount: 2
+replicaCount: 1
 
 resources:
   requests:

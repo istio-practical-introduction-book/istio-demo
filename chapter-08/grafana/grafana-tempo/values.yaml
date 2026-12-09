@@ -8,7 +8,7 @@ affinity:
               values:
                 - system
 
-replicas: 2
+replicas: 1
 
 tempo:
   resources:

@@ -30,7 +30,7 @@ singleBinary:
                 operator: In
                 values:
                   - system
-  replicas: 2
+  replicas: 1
   persistence:
     enabled: false
   extraVolumes:

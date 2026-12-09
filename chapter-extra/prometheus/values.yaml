@@ -61,7 +61,7 @@ server:
                   - system
   persistentVolume:
     enabled: false
-  replicaCount: 2
+  replicaCount: 1
   service:
     type: NodePort
     nodePort: 32004

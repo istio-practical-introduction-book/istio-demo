@@ -17,7 +17,7 @@ deployment:
           istio.io/dataplane-mode: ambient
   logger:
     log_format: json
-  replicas: 2
+  replicas: 1
   service_type: NodePort
   resources:
     requests:
