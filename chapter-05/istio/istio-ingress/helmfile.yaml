@@ -3,8 +3,8 @@ repositories:
     url: https://blob.istio.io/istio-release/charts
 
 releases:
-  - name: istio-ingressgateway-extra
-    chart: extra
+  - name: istio-ingressgateway-istio
+    chart: istio-ingressgateway-istio
     version: 1.0.0
     namespace: istio-ingress
     atomic: true

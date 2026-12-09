@@ -3,8 +3,8 @@ repositories:
     url: https://blob.istio.io/istio-release/charts
 
 releases:
-  - name: istio-egressgateway-extra
-    chart: extra
+  - name: istio-egressgateway-istio
+    chart: istio-egressgateway-istio
     version: 1.0.0
     namespace: istio-egress
     atomic: true
