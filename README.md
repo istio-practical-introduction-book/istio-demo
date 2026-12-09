@@ -69,13 +69,22 @@ minikube start \
   --memory ${MEMORY}
 ```
 
-3. コントロールプレーン Node の CPU の重みを上げる。CPU の取り合いになっても、kube-apiserver や etcd が応答できるようにする。
+3. kubectl のコンテキストが Minikube であることを確認する
+
+```bash:ターミナル
+kubectl config use-context istio-demo
+
+kubectl config current-context
+istio-demo
+```
+
+4. コントロールプレーン Node の CPU の重みを上げる。CPU の取り合いになっても、kube-apiserver や etcd が応答できるようにする。
 
 ```
 docker update --cpu-shares 4096 istio-demo
 ```
 
-4. ワーカーNode に Node グループを表すラベルを設定する。
+5. ワーカーNode に Node グループを表すラベルを設定する。
 
 ```bash:ターミナル
 # istio-demo-m02 (app Node 1)
@@ -103,7 +112,7 @@ kubectl label node istio-demo-m07 node.kubernetes.io/nodegroup=system --overwrit
   && kubectl label node istio-demo-m07 node-role.kubernetes.io/worker=worker --overwrite
 ```
 
-5. Node を確認する。
+6. Node を確認する。
 
 ```bash:ターミナル
 kubectl get nodes -L node.kubernetes.io/nodegroup

@@ -4,6 +4,12 @@ set -e
 
 echo "Starting setup for Chapter 1..."
 
+# ほかのクラスターを操作しないように、kubectl のコンテキストが Minikube であることを確認する
+if [ "$(kubectl config current-context)" != "istio-demo" ]; then
+  echo "kubectl context is not istio-demo. Exiting..."
+  exit 1
+fi
+
 # MySQL コンテナの作成
 echo "Deploying MySQL container..."
 docker compose -f databases/docker-compose.yaml up -d

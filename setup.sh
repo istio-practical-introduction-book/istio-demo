@@ -33,6 +33,9 @@ minikube start \
   --cpus ${CPU} \
   --memory ${MEMORY}
 
+# kubectl のコンテキストを Minikube に切り替え、ほかのクラスターを操作しないようにする
+kubectl config use-context istio-demo
+
 # CPU の取り合いでも kube-apiserver や etcd が応答できるように、コントロールプレーン Node の CPU の重みを上げる
 docker update --cpu-shares 4096 istio-demo
 
