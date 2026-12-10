@@ -156,11 +156,17 @@ istio-demo-m06   Ready    worker          42h   v1.32.0
 istio-demo-m07   Ready    worker          42h   v1.32.0
 ```
 
-### Kubernetes クラスターの掃除
+### 全体の掃除
 
-すべての章が終わったら、イメージのキャッシュと、キャッシュに保存したイメージを削除します。
+すべての章が終わったら、Kubernetes クラスター、Minikube クラスター外の DB、イメージのキャッシュを削除します。
 
 ```bash:ターミナル
+pkill -f "kubectl port-forward"
+
+minikube delete --profile istio-demo
+
+docker compose -f databases/docker-compose.yaml down --volumes --remove-orphans
+
 cd registry-cache
 
 docker compose down --volumes
