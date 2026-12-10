@@ -18,13 +18,6 @@ docker compose -f databases/docker-compose.yaml up -d
 echo "Deploying Namespace..."
 kubectl apply --server-side -f chapter-05/shared/namespace.yaml
 
-# Bookinfo アプリケーションの作成
-echo "Deploying Bookinfo application..."
-helmfile -f bookinfo-app/details/helmfile.yaml apply --set trafficManagement.enabled=true
-helmfile -f bookinfo-app/productpage/helmfile.yaml apply --set env.loggedIn=true
-helmfile -f bookinfo-app/ratings/helmfile.yaml apply
-helmfile -f bookinfo-app/reviews/helmfile.yaml apply --set trafficManagement.enabled=true
-
 # Istiod コントロールプレーンの作成
 echo "Deploying Istiod control plane..."
 helmfile -f chapter-05/istio/istio-base/helmfile.yaml apply
@@ -47,9 +40,12 @@ helmfile -f chapter-05/bookinfo-app/productpage-istio/helmfile.only-v2.yaml appl
 helmfile -f chapter-05/bookinfo-app/ratings-istio/helmfile.only-v3.yaml apply
 helmfile -f chapter-05/bookinfo-app/reviews-istio/helmfile.only-v4.yaml apply
 
-# Kubernetes Pod のロールアウト
-echo "Rolling out Kubernetes Pods..."
-kubectl rollout restart deployment -n bookinfo
+# Bookinfo アプリケーションの作成
+echo "Deploying Bookinfo application..."
+helmfile -f bookinfo-app/details/helmfile.yaml apply --set trafficManagement.enabled=true
+helmfile -f bookinfo-app/productpage/helmfile.yaml apply --set env.loggedIn=true
+helmfile -f bookinfo-app/ratings/helmfile.yaml apply
+helmfile -f bookinfo-app/reviews/helmfile.yaml apply --set trafficManagement.enabled=true
 
 # Prometheus の作成
 echo "Deploying Prometheus..."
@@ -66,6 +62,10 @@ helmfile -f chapter-05/grafana/grafana/helmfile.yaml apply
 # Kiali の作成
 echo "Deploying Kiali..."
 helmfile -f chapter-05/kiali/helmfile.yaml apply
+
+# Pod の起動の待機
+echo "Waiting for Pods to be ready..."
+kubectl wait --for=condition=Ready pod --all -A --timeout=10m
 
 echo "Setup Chapter 5 completed successfully!"
 exit 0

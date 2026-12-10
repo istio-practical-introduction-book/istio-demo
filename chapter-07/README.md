@@ -34,19 +34,7 @@ mysql> SHOW DATABASES;
 kubectl apply --server-side -f chapter-07/shared/namespace.yaml
 ```
 
-4. Bookinfo アプリケーションを作成する。
-
-```bash:ターミナル
-helmfile -f bookinfo-app/details/helmfile.yaml apply
-
-helmfile -f bookinfo-app/productpage/helmfile.yaml apply
-
-helmfile -f bookinfo-app/ratings/helmfile.yaml apply
-
-helmfile -f bookinfo-app/reviews/helmfile.yaml apply
-```
-
-5. Istiod コントロールプレーンを作成する。
+4. Istiod コントロールプレーンを作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-07/istio/istio-base/helmfile.yaml apply
@@ -54,19 +42,19 @@ helmfile -f chapter-07/istio/istio-base/helmfile.yaml apply
 helmfile -f chapter-07/istio/istio-istiod/helmfile.yaml apply
 ```
 
-6. Istio IngressGateway を作成する。
+5. Istio IngressGateway を作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-07/istio/istio-ingress/helmfile.yaml apply
 ```
 
-7. Istio EgressGateway を作成する。
+6. Istio EgressGateway を作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-07/istio/istio-egress/helmfile.yaml apply
 ```
 
-8. Istio の L4/L7 トラフィック管理系リソースを作成する。
+7. Istio の L4/L7 トラフィック管理系リソースを作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-07/bookinfo-app/mysql-istio/helmfile.yaml apply
@@ -84,40 +72,52 @@ helmfile -f chapter-07/bookinfo-app/reviews-istio/helmfile.yaml apply
 helmfile -f chapter-07/bookinfo-app/shared-istio/helmfile.yaml apply
 ```
 
-9. Kubernetes Pod をロールアウトし、Bookinfo アプリケーションの Pod に `istio-proxy` をインジェクションする。
+8. Bookinfo アプリケーションを作成する。
 
 ```bash:ターミナル
-kubectl rollout restart deployment -n bookinfo
+helmfile -f bookinfo-app/details/helmfile.yaml apply
+
+helmfile -f bookinfo-app/productpage/helmfile.yaml apply
+
+helmfile -f bookinfo-app/ratings/helmfile.yaml apply
+
+helmfile -f bookinfo-app/reviews/helmfile.yaml apply
 ```
 
-10. Keycloak を作成する。
+9. Keycloak を作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-07/keycloak/helmfile.yaml apply
 ```
 
-11. Prometheus を作成する。
+10. Prometheus を作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-07/prometheus/helmfile.yaml apply
 ```
 
-12. metrics-server を作成する。
+11. metrics-server を作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-07/metrics-server/helmfile.yaml apply
 ```
 
-13. Grafana を作成する。
+12. Grafana を作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-07/grafana/grafana/helmfile.yaml apply
 ```
 
-14. Kiali を作成する。
+13. Kiali を作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-07/kiali/helmfile.yaml apply
+```
+
+14. Pod の起動を待つ。
+
+```bash:ターミナル
+kubectl wait --for=condition=Ready pod --all -A --timeout=10m
 ```
 
 15. Prometheus、Grafana、Kiali のダッシュボードに接続する。ブラウザから、Prometheus (`http://localhost:9090`) 、Grafana (`http://localhost:3000`) 、Kiali (`http://localhost:20001`) に接続する。

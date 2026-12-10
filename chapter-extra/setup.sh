@@ -18,13 +18,6 @@ docker compose -f databases/docker-compose.yaml up -d
 echo "Deploying Namespace..."
 kubectl apply --server-side -f chapter-extra/shared/namespace.yaml
 
-# Bookinfo アプリケーションの作成
-echo "Deploying Bookinfo application..."
-helmfile -f bookinfo-app/details/helmfile.yaml apply
-helmfile -f bookinfo-app/productpage/helmfile.yaml apply --set env.loggedIn=true
-helmfile -f bookinfo-app/ratings/helmfile.yaml apply
-helmfile -f bookinfo-app/reviews/helmfile.yaml apply
-
 # Istiod コントロールプレーンの作成
 echo "Deploying Istiod control plane..."
 helmfile -f chapter-extra/istio/istio-base/helmfile.yaml apply
@@ -52,9 +45,12 @@ helmfile -f chapter-extra/bookinfo-app/productpage-istio/helmfile.yaml apply
 helmfile -f chapter-extra/bookinfo-app/ratings-istio/helmfile.yaml apply
 helmfile -f chapter-extra/bookinfo-app/reviews-istio/helmfile.yaml apply
 
-# Kubernetes Pod のロールアウト
-echo "Rolling out Kubernetes Pods..."
-kubectl rollout restart deployment -n bookinfo
+# Bookinfo アプリケーションの作成
+echo "Deploying Bookinfo application..."
+helmfile -f bookinfo-app/details/helmfile.yaml apply
+helmfile -f bookinfo-app/productpage/helmfile.yaml apply --set env.loggedIn=true
+helmfile -f bookinfo-app/ratings/helmfile.yaml apply
+helmfile -f bookinfo-app/reviews/helmfile.yaml apply
 
 # Prometheus の作成
 echo "Deploying Prometheus..."
@@ -67,6 +63,10 @@ helmfile -f chapter-extra/grafana/grafana/helmfile.yaml apply
 # Kiali の作成
 echo "Deploying Kiali..."
 helmfile -f chapter-extra/kiali/helmfile.yaml apply
+
+# Pod の起動の待機
+echo "Waiting for Pods to be ready..."
+kubectl wait --for=condition=Ready pod --all -A --timeout=10m
 
 echo "Setup Chapter Extra completed successfully!"
 exit 0

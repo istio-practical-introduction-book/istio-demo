@@ -28,22 +28,10 @@ mysql> SHOW DATABASES;
 +--------------------+
 ```
 
-2. Namespace を作成する。`.metadata` キーにサービスメッシュの管理下であるリビジョンラベルを設定している。
+3. Namespace を作成する。`.metadata` キーにサービスメッシュの管理下であるリビジョンラベルを設定している。
 
 ```bash:ターミナル
 kubectl apply --server-side -f chapter-05/shared/namespace.yaml
-```
-
-3. Bookinfo アプリケーションを作成する。
-
-```bash:ターミナル
-helmfile -f bookinfo-app/details/helmfile.yaml apply --set trafficManagement.enabled=true
-
-helmfile -f bookinfo-app/productpage/helmfile.yaml apply --set env.loggedIn=true
-
-helmfile -f bookinfo-app/ratings/helmfile.yaml apply
-
-helmfile -f bookinfo-app/reviews/helmfile.yaml apply --set trafficManagement.enabled=true
 ```
 
 4. Istiod コントロールプレーンを作成する。
@@ -82,10 +70,16 @@ helmfile -f chapter-05/bookinfo-app/ratings-istio/helmfile.yaml apply
 helmfile -f chapter-05/bookinfo-app/reviews-istio/helmfile.yaml apply
 ```
 
-8. Kubernetes Pod をロールアウトし、Bookinfo アプリケーションの Pod に `istio-proxy` をインジェクションする。
+8. Bookinfo アプリケーションを作成する。
 
 ```bash:ターミナル
-kubectl rollout restart deployment -n bookinfo
+helmfile -f bookinfo-app/details/helmfile.yaml apply --set trafficManagement.enabled=true
+
+helmfile -f bookinfo-app/productpage/helmfile.yaml apply --set env.loggedIn=true
+
+helmfile -f bookinfo-app/ratings/helmfile.yaml apply
+
+helmfile -f bookinfo-app/reviews/helmfile.yaml apply --set trafficManagement.enabled=true
 ```
 
 9. Prometheus を作成する。
@@ -112,7 +106,13 @@ helmfile -f chapter-05/grafana/grafana/helmfile.yaml apply
 helmfile -f chapter-05/kiali/helmfile.yaml apply
 ```
 
-13. Prometheus、Grafana、Kiali のダッシュボードに接続する。ブラウザから、Prometheus (`http://localhost:9090`) 、Grafana (`http://localhost:3000`) 、Kiali (`http://localhost:20001`) に接続する。
+13. Pod の起動を待つ。
+
+```bash:ターミナル
+kubectl wait --for=condition=Ready pod --all -A --timeout=10m
+```
+
+14. Prometheus、Grafana、Kiali のダッシュボードに接続する。ブラウザから、Prometheus (`http://localhost:9090`) 、Grafana (`http://localhost:3000`) 、Kiali (`http://localhost:20001`) に接続する。
 
 ```bash:ターミナル
 kubectl port-forward svc/prometheus-server -n prometheus 9090:9090 & \
@@ -120,7 +120,7 @@ kubectl port-forward svc/prometheus-server -n prometheus 9090:9090 & \
   kubectl port-forward svc/kiali 20001:20001 -n istio-system
 ```
 
-14. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続する。
+15. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続する。
 
 ```bash:ターミナル
 kubectl port-forward svc/istio-ingressgateway -n istio-ingress 9080:9080

@@ -39,5 +39,9 @@ helmfile -f chapter-00/nginx/helmfile.yaml apply
 echo "Deploying HTTPRoute..."
 helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply
 
+# Pod の起動の待機
+echo "Waiting for Pods to be ready..."
+kubectl wait --for=condition=Ready pod --all -A --timeout=10m
+
 echo "Setup Chapter 1 completed successfully!"
 exit 0

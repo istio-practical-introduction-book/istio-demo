@@ -48,7 +48,13 @@ helmfile -f chapter-00/nginx/helmfile.yaml apply
 helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply
 ```
 
-7. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続する。
+7. Pod の起動を待つ。
+
+```bash:ターミナル
+kubectl wait --for=condition=Ready pod --all -A --timeout=10m
+```
+
+8. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続する。
 
 ```bash:ターミナル
 kubectl port-forward svc/nginx-gateway-nginx -n nginx-gateway 9080:9080

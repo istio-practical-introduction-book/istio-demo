@@ -34,19 +34,7 @@ mysql> SHOW DATABASES;
 kubectl apply -f chapter-11/shared/namespace.yaml
 ```
 
-4. Bookinfo アプリケーションを作成する。
-
-```bash:ターミナル
-helmfile -f bookinfo-app/details/helmfile.yaml apply --set trafficManagement.enabled=true
-
-helmfile -f bookinfo-app/productpage/helmfile.yaml apply --set env.loggedIn=true
-
-helmfile -f bookinfo-app/ratings/helmfile.yaml apply
-
-helmfile -f bookinfo-app/reviews/helmfile.yaml apply --set trafficManagement.enabled=true
-```
-
-5. Istiod コントロールプレーンを作成する。
+4. Istiod コントロールプレーンを作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-11/istio/istio-base/helmfile.yaml apply
@@ -54,19 +42,19 @@ helmfile -f chapter-11/istio/istio-base/helmfile.yaml apply
 helmfile -f chapter-11/istio/istio-istiod/helmfile.yaml apply
 ```
 
-6. Istio CNI を作成する。
+5. Istio CNI を作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-11/istio/istio-cni/helmfile.yaml apply
 ```
 
-7. Istio Ztunnel を作成する。
+6. Istio Ztunnel を作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-11/istio/istio-ztunnel/helmfile.yaml apply
 ```
 
-8. Gateway API のカスタムリソース定義と Istio Waypoint を作成する。
+7. Gateway API のカスタムリソース定義と Istio Waypoint を作成する。
 
 ```bash:ターミナル
 CRD_VERSION=1.5.1
@@ -76,7 +64,7 @@ kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/re
 helmfile -f chapter-11/istio/istio-waypoint-proxy/helmfile.yaml apply
 ```
 
-9. Istio IngressGateway を作成する。
+8. Istio IngressGateway を作成する。
 
 ```bash:ターミナル
 helmfile -f chapter-11/istio/istio-ingress/helmfile.yaml apply
@@ -104,10 +92,16 @@ helmfile -f chapter-11/bookinfo-app/ratings-istio/helmfile.yaml apply
 helmfile -f chapter-11/bookinfo-app/reviews-istio/helmfile.yaml apply
 ```
 
-11. Kubernetes Pod をロールアウトする。
+11. Bookinfo アプリケーションを作成する。
 
 ```bash:ターミナル
-kubectl rollout restart deployment -n bookinfo
+helmfile -f bookinfo-app/details/helmfile.yaml apply --set trafficManagement.enabled=true
+
+helmfile -f bookinfo-app/productpage/helmfile.yaml apply --set env.loggedIn=true
+
+helmfile -f bookinfo-app/ratings/helmfile.yaml apply
+
+helmfile -f bookinfo-app/reviews/helmfile.yaml apply --set trafficManagement.enabled=true
 ```
 
 12. Prometheus を作成する。
@@ -134,7 +128,13 @@ helmfile -f chapter-11/grafana/grafana/helmfile.yaml apply
 helmfile -f chapter-11/kiali/helmfile.yaml apply
 ```
 
-16. Prometheus、Grafana、Kiali のダッシュボードに接続する。ブラウザから、Prometheus (`http://localhost:9090`) 、Grafana (`http://localhost:3000`) 、Kiali (`http://localhost:20001`) に接続する。
+16. Pod の起動を待つ。
+
+```bash:ターミナル
+kubectl wait --for=condition=Ready pod --all -A --timeout=10m
+```
+
+17. Prometheus、Grafana、Kiali のダッシュボードに接続する。ブラウザから、Prometheus (`http://localhost:9090`) 、Grafana (`http://localhost:3000`) 、Kiali (`http://localhost:20001`) に接続する。
 
 ```bash:ターミナル
 kubectl port-forward svc/prometheus-server -n prometheus 9090:9090 & \
@@ -142,7 +142,7 @@ kubectl port-forward svc/prometheus-server -n prometheus 9090:9090 & \
   kubectl port-forward svc/kiali 20001:20001 -n istio-system
 ```
 
-17. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続する。
+18. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続する。
 
 ```bash:ターミナル
 kubectl port-forward svc/istio-ingressgateway -n istio-ingress 9080:9080

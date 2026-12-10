@@ -18,13 +18,6 @@ docker compose -f databases/docker-compose.yaml up -d
 echo "Deploying Namespace..."
 kubectl apply --server-side -f chapter-07/shared/namespace.yaml
 
-# Bookinfo アプリケーションの作成
-echo "Deploying Bookinfo application..."
-helmfile -f bookinfo-app/details/helmfile.yaml apply
-helmfile -f bookinfo-app/productpage/helmfile.yaml apply
-helmfile -f bookinfo-app/ratings/helmfile.yaml apply
-helmfile -f bookinfo-app/reviews/helmfile.yaml apply
-
 # Istiod コントロールプレーンの作成
 echo "Deploying Istiod control plane..."
 helmfile -f chapter-07/istio/istio-base/helmfile.yaml apply
@@ -48,29 +41,36 @@ helmfile -f chapter-07/bookinfo-app/ratings-istio/helmfile.yaml apply
 helmfile -f chapter-07/bookinfo-app/reviews-istio/helmfile.yaml apply
 helmfile -f chapter-07/bookinfo-app/shared-istio/helmfile.yaml apply
 
-# 8. Kubernetes Pod のロールアウト
-echo "Rolling out Kubernetes Pods..."
-kubectl rollout restart deployment -n bookinfo
+# Bookinfo アプリケーションの作成
+echo "Deploying Bookinfo application..."
+helmfile -f bookinfo-app/details/helmfile.yaml apply
+helmfile -f bookinfo-app/productpage/helmfile.yaml apply
+helmfile -f bookinfo-app/ratings/helmfile.yaml apply
+helmfile -f bookinfo-app/reviews/helmfile.yaml apply
 
-# 9. Keycloak の作成
+# Keycloak の作成
 echo "Deploying Keycloak..."
 helmfile -f chapter-07/keycloak/helmfile.yaml apply
 
-# 10. Prometheus の作成
+# Prometheus の作成
 echo "Deploying Prometheus..."
 helmfile -f chapter-07/prometheus/helmfile.yaml apply
 
-# 11. metrics-server の作成
+# metrics-server の作成
 echo "Deploying metrics-server..."
 helmfile -f chapter-07/metrics-server/helmfile.yaml apply
 
-# 12. Grafana の作成
+# Grafana の作成
 echo "Deploying Grafana..."
 helmfile -f chapter-07/grafana/grafana/helmfile.yaml apply
 
-# 13. Kiali の作成
+# Kiali の作成
 echo "Deploying Kiali..."
 helmfile -f chapter-07/kiali/helmfile.yaml apply
+
+# Pod の起動の待機
+echo "Waiting for Pods to be ready..."
+kubectl wait --for=condition=Ready pod --all -A --timeout=10m
 
 echo "Setup Chapter 7 completed successfully!"
 exit 0
