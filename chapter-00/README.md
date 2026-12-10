@@ -61,7 +61,7 @@ helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply
 7. Pod の起動を待ちます。
 
 ```bash:ターミナル
-kubectl wait --for=condition=Ready pod --all -A --timeout=10m
+kubectl wait --for=condition=Ready pod -A -l '!job-name' --timeout=10m
 ```
 
 8. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続します。

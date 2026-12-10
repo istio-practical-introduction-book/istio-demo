@@ -183,7 +183,7 @@ Attributes:
 20. Pod の起動を待ちます。
 
 ```bash:ターミナル
-kubectl wait --for=condition=Ready pod --all -A --timeout=10m
+kubectl wait --for=condition=Ready pod -A -l '!job-name' --timeout=10m
 ```
 
 21. Prometheus、Grafana、Kiali のダッシュボードに接続します。ブラウザから、Prometheus (`http://localhost:9090`) 、Grafana (`http://localhost:3000`) 、Kiali (`http://localhost:20001`) に接続します。

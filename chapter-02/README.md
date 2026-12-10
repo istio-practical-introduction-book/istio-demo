@@ -107,7 +107,7 @@ helmfile -f chapter-02/kiali/helmfile.yaml apply
 11. Pod の起動を待ちます。
 
 ```bash:ターミナル
-kubectl wait --for=condition=Ready pod --all -A --timeout=10m
+kubectl wait --for=condition=Ready pod -A -l '!job-name' --timeout=10m
 ```
 
 12. Prometheus、Kiali のダッシュボードに接続します。ブラウザから、Prometheus (`http://localhost:9090`) 、Kiali (`http://localhost:20001`) に接続します。

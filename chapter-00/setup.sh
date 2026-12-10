@@ -41,7 +41,7 @@ helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply --skip
 
 # Pod の起動の待機
 echo "Pod の起動を待機します"
-kubectl wait --for=condition=Ready pod --all -A --timeout=10m
+kubectl wait --for=condition=Ready pod -A -l '!job-name' --timeout=10m
 
 echo "まえがき 〜サンプルプロダクトを Istio なしで使ってみよう〜 のセットアップが完了しました！"
 exit 0
