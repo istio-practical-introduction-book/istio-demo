@@ -10,12 +10,12 @@ spec:
     - name: v3
       labels:
         version: v3
+  {{- if eq .Values.tlsMode.unEncrypted.enabled true }}
   trafficPolicy:
-    {{- if eq .Values.tlsMode.unEncrypted.enabled true }}
     tls:
       mode: DISABLE
-    {{- else if eq .Values.tlsMode.serverAuthentication.enabled true }}
+  {{- else if eq .Values.tlsMode.serverAuthentication.enabled true }}
+  trafficPolicy:
     tls:
       mode: SIMPLE
-    {{- else}}
-    {{- end }}
+  {{- end }}

@@ -31,14 +31,15 @@ helmfile -f chapter-06/istio/istio-ingress/helmfile.yaml apply
 echo "Deploying Istio EgressGateway..."
 helmfile -f chapter-06/istio/istio-egress/helmfile.yaml apply
 
-# Istio の L4/L7 トラフィック管理系リソースの作成
-echo "Deploying Istio traffic management resources..."
+# Istio リソースの作成
+echo "Deploying Istio resources..."
 helmfile -f chapter-06/bookinfo-app/mysql-istio/helmfile.yaml apply
 helmfile -f chapter-06/bookinfo-app/details-istio/helmfile.yaml apply
 helmfile -f chapter-06/bookinfo-app/googleapis-istio/helmfile.yaml apply
 helmfile -f chapter-06/bookinfo-app/productpage-istio/helmfile.yaml apply
 helmfile -f chapter-06/bookinfo-app/ratings-istio/helmfile.yaml apply
 helmfile -f chapter-06/bookinfo-app/reviews-istio/helmfile.yaml apply
+helmfile -f chapter-06/bookinfo-app/shared-istio/helmfile.yaml apply
 
 # Bookinfo アプリケーションの作成
 echo "Deploying Bookinfo application..."
