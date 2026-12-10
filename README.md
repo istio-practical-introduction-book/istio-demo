@@ -28,7 +28,24 @@
 - [mise](https://mise.jdx.dev/getting-started.html)
 - [Docker Desktop](https://docs.docker.com/desktop/)
 
-2. mise を使用して、そのほかに必要なツールをインストールします。
+### Kubernetes クラスターのセットアップ
+
+最初に、Docker Desktop の[リソース](https://docs.docker.com/desktop/settings-and-maintenance/settings/#resources) で、以下を設定します。
+
+- パフォーマンスを最適化するために、最新の Docker Desktop を使用します。
+- ハードウェアリソースの割り当てで、CPU を `6` コア以上、メモリを `10`GB 以上（Minikube への割当量以上）にします。
+
+#### 一括でセットアップ
+
+通常は、リポジトリのルートで次のコマンドを実行してください。
+
+```bash:ターミナル
+./setup.sh
+```
+
+#### 個別にセットアップ
+
+1. mise を使用して、そのほかに必要なツールをインストールします。
 
 ```bash:ターミナル
 $ mise trust -a
@@ -37,13 +54,6 @@ $ mise install
 
 $ mise exec -- helm plugin install https://github.com/databus23/helm-diff --version v3.15.7 --verify=false
 ```
-
-### Kubernetes クラスターのセットアップ
-
-1. Docker Desktop の[リソース](https://docs.docker.com/desktop/settings-and-maintenance/settings/#resources) で、以下を設定します。
-
-- パフォーマンスを最適化するために、最新の Docker Desktop を使用します。
-- ハードウェアリソースの割り当てで、CPU を `6` コア以上、メモリを `10`GB 以上（Minikube への割当量以上）にします。
 
 2. Kubernetes クラスターを作り直してもコンテナイメージを取得し直さずに済むように、ホストにイメージのキャッシュを起動します。
 
@@ -156,20 +166,10 @@ istio-demo-m06   Ready    worker          42h   v1.32.0
 istio-demo-m07   Ready    worker          42h   v1.32.0
 ```
 
-### 全体の掃除
+### 全体のクリーンアップ
 
-すべての章が終わったら、Kubernetes クラスター、Minikube クラスター外の DB、イメージのキャッシュを削除します。
+すべての章が終わったら、リポジトリのルートで次のコマンドを実行してください。Kubernetes クラスター、Minikube クラスター外の DB、イメージのキャッシュを削除します。
 
 ```bash:ターミナル
-pkill -f "kubectl port-forward"
-
-minikube delete --profile istio-demo
-
-docker compose -f databases/docker-compose.yaml down --volumes --remove-orphans
-
-cd registry-cache
-
-docker compose down --volumes
-
-cd ..
+./cleanup.sh
 ```
