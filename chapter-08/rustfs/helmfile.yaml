@@ -1,0 +1,11 @@
+repositories:
+  - name: rustfs
+    url: https://charts.rustfs.com
+
+releases:
+  - name: rustfs
+    chart: rustfs/rustfs
+    version: 1.0.7
+    namespace: rustfs
+    values:
+      - values.yaml

@@ -2,5 +2,4 @@ releases:
   - name: googleapis-istio
     chart: chart
     namespace: istio-egress
-    atomic: true
 

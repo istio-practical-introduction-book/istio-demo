@@ -1,0 +1,91 @@
+affinity:
+  podAntiAffinity:
+    enabled: false
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: node.kubernetes.io/nodegroup
+              operator: In
+              values:
+                - system
+
+config:
+  rustfs:
+    obs_log_directory: ""
+
+containerSecurityContext:
+  runAsNonRoot: false
+
+ingress:
+  enabled: false
+
+mode:
+  standalone:
+    enabled: true
+  distributed:
+    enabled: false
+
+podSecurityContext:
+  runAsUser: 0
+  runAsGroup: 0
+  fsGroup: 0
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 51Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+secret:
+  rustfs:
+    access_key: root
+    secret_key: password
+
+storageclass:
+  name: standard
+  dataStorageSize: 5Gi
+
+extraManifests:
+  - apiVersion: batch/v1
+    kind: Job
+    metadata:
+      name: rustfs-create-buckets
+      namespace: "{{ .Release.Namespace }}"
+      annotations:
+        helm.sh/hook: post-install,post-upgrade
+        helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    spec:
+      backoffLimit: 10
+      template:
+        spec:
+          restartPolicy: OnFailure
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                  - matchExpressions:
+                      - key: node.kubernetes.io/nodegroup
+                        operator: In
+                        values:
+                          - system
+          containers:
+            - name: aws-cli
+              image: amazon/aws-cli:2.43.5
+              env:
+                - name: AWS_ACCESS_KEY_ID
+                  value: "{{ .Values.secret.rustfs.access_key }}"
+                - name: AWS_SECRET_ACCESS_KEY
+                  value: "{{ .Values.secret.rustfs.secret_key }}"
+                - name: AWS_DEFAULT_REGION
+                  value: us-east-1
+                - name: AWS_ENDPOINT_URL
+                  value: http://rustfs-svc.{{ .Release.Namespace }}.svc.cluster.local:9000
+              command:
+                - /bin/sh
+                - -ec
+                - |
+                  aws s3 mb s3://grafana-tempo
+                  aws s3 mb s3://grafana-loki-chunks

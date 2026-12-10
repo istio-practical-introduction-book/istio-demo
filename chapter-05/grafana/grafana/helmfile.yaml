@@ -7,6 +7,5 @@ releases:
     chart: grafana/grafana
     version: 10.5.15
     namespace: grafana
-    atomic: true
     values:
       - values.yaml

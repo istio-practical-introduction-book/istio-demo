@@ -3,4 +3,3 @@ releases:
     chart: chart-fault-injection-testing-503
     version: 1.0.0
     namespace: bookinfo
-    atomic: true

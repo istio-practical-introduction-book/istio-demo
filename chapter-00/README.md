@@ -36,34 +36,38 @@ helmfile -f bookinfo-app/ratings-app/helmfile.yaml apply
 helmfile -f bookinfo-app/reviews-app/helmfile.yaml apply
 ```
 
-4. Nginx Gateway Controller を作成します。
+4. Gateway API のカスタムリソース定義を作成します。
 
 ```bash:ターミナル
+CRD_VERSION=1.5.1
+
+kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v${CRD_VERSION}/standard-install.yaml
+```
+
+5. Nginx Gateway Controller を作成します。
+
+```bash:ターミナル
+kubectl apply --server-side -f https://raw.githubusercontent.com/nginx/nginx-gateway-fabric/v2.6.3/deploy/crds.yaml
+
 helmfile -f chapter-00/nginx/helmfile.yaml apply
 ```
 
-5. HTTPRoute を作成します。
+6. HTTPRoute を作成します。
 
 ```bash:ターミナル
-helmfile -f chapter-00/bookinfo-app/productpage-istio/helmfile.yaml apply
+helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply
 ```
 
-6. Prometheus を作成します。
+7. Pod の起動を待ちます。
 
 ```bash:ターミナル
-helmfile -f chapter-00/prometheus/helmfile.yaml apply
-```
-
-7. Prometheus のダッシュボードに接続します。ブラウザから、Prometheus (`http://localhost:20001`) に接続します。
-
-```bash:ターミナル
-kubectl port-forward svc/prometheus-server -n prometheus 9090:9090
+kubectl wait --for=condition=Ready pod --all -A --timeout=10m
 ```
 
 8. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続します。
 
 ```bash:ターミナル
-kubectl port-forward svc/nginx-gateway -n nginx-gateway 9080:9080
+kubectl port-forward svc/nginx-gateway-nginx -n nginx-gateway 9080:9080
 ```
 
 ## 掃除
@@ -77,7 +81,13 @@ minikube delete --profile istio-demo
 2. `kubectl port-forward` コマンドのプロセスを明示的に終了します。
 
 ```bash:ターミナル
-pkill kubectl -9
+pkill -f "kubectl port-forward"
 ```
 
-3. ほかの章を実践する前に、[Kubernetesクラスターのセットアップ手順](../README.md) をあらためて実施します。
+3. docker コンテナを削除します。
+
+```bash:ターミナル
+docker compose -f databases/docker-compose.yaml down --volumes --remove-orphans
+```
+
+4. ほかの章を実践する前に、[Kubernetesクラスターのセットアップ手順](../README.md) をあらためて実施します。

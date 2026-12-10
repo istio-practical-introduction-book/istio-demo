@@ -6,6 +6,21 @@
 
 サンプルプロダクトの構成や各マイクロサービスの役割、章ごとに使用する OSS については、『Istio 実践入門』のまえがきにある「サンプルプロダクトの紹介」をご覧ください。
 
+## 章の構成
+
+- [まえがき](./chapter-00/README.md)
+- [2章](./chapter-02/README.md)
+- [5章](./chapter-05/README.md)
+- [6章](./chapter-06/README.md)
+- [7章](./chapter-07/README.md)
+- [8章](./chapter-08/README.md)
+- [9章](./chapter-09/README.md)
+- [10章](./chapter-10/README.md)
+- [11章](./chapter-11/README.md)
+- [付録](./chapter-extra/README.md)
+
+## 始める
+
 ### 前提
 
 1. 以下をインストールします。
@@ -37,7 +52,7 @@ $ mise exec -- helm plugin install https://github.com/databus23/helm-diff --vers
 KUBERNETES_VERSION=1.35.1
 
 # コントロールプレーンを含む Node 数
-NODE_COUNT=8
+NODE_COUNT=7
 
 # 7 コア
 CPU=7
@@ -56,7 +71,22 @@ minikube start \
   --memory ${MEMORY}
 ```
 
-3. ワーカーNode に Node グループを表すラベルを設定します。
+3. kubectl のコンテキストが Minikube であることを確認します。
+
+```bash:ターミナル
+kubectl config use-context istio-demo
+
+kubectl config current-context
+istio-demo
+```
+
+4. コントロールプレーン Node の CPU の重みを上げます。CPU の取り合いになっても、kube-apiserver や etcd が応答できるようにします。
+
+```
+docker update --cpu-shares 4096 istio-demo
+```
+
+5. ワーカーNode に Node グループを表すラベルを設定します。
 
 ```bash:ターミナル
 # istio-demo-m02 (app Node 1)
@@ -82,13 +112,9 @@ kubectl label node istio-demo-m06 node.kubernetes.io/nodegroup=system --overwrit
 # istio-demo-m07 (system Node 2)
 kubectl label node istio-demo-m07 node.kubernetes.io/nodegroup=system --overwrite \
   && kubectl label node istio-demo-m07 node-role.kubernetes.io/worker=worker --overwrite
-
-# istio-demo-m08 (system Node 3)
-kubectl label node istio-demo-m08 node.kubernetes.io/nodegroup=system --overwrite \
-  && kubectl label node istio-demo-m08 node-role.kubernetes.io/worker=worker --overwrite
 ```
 
-4. Node を確認します。
+6. Node を確認します。
 
 ```bash:ターミナル
 kubectl get nodes -L node.kubernetes.io/nodegroup
@@ -100,5 +126,4 @@ istio-demo-m04   Ready    worker          42h   v1.32.0
 istio-demo-m05   Ready    worker          42h   v1.32.0
 istio-demo-m06   Ready    worker          42h   v1.32.0
 istio-demo-m07   Ready    worker          42h   v1.32.0
-istio-demo-m08   Ready    worker          37s   v1.32.0
 ```

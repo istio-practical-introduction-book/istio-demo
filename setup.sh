@@ -21,7 +21,7 @@ echo "Minikube を起動します"
 KUBERNETES_VERSION=1.35.1
 
 # コントロールプレーンを含む Node 数
-NODE_COUNT=8
+NODE_COUNT=7
 
 # 7 コア
 CPU=7
@@ -39,6 +39,12 @@ minikube start \
   --kubernetes-version v${KUBERNETES_VERSION} \
   --cpus ${CPU} \
   --memory ${MEMORY}
+
+# kubectl のコンテキストを Minikube に切り替え、ほかのクラスターを操作しないようにする
+kubectl config use-context istio-demo
+
+# CPU の取り合いでも kube-apiserver や etcd が応答できるように、コントロールプレーン Node の CPU の重みを上げる
+docker update --cpu-shares 4096 istio-demo
 
 echo "Node にラベルを設定します"
 
@@ -66,10 +72,6 @@ kubectl label node istio-demo-m06 node.kubernetes.io/nodegroup=system --overwrit
 # istio-demo-m07 (system Node 2)
 kubectl label node istio-demo-m07 node.kubernetes.io/nodegroup=system --overwrite \
   && kubectl label node istio-demo-m07 node-role.kubernetes.io/worker=worker --overwrite
-
-# istio-demo-m08 (system Node 3)
-kubectl label node istio-demo-m08 node.kubernetes.io/nodegroup=system --overwrite \
-  && kubectl label node istio-demo-m08 node-role.kubernetes.io/worker=worker --overwrite
 
 echo "Node を確認します"
 # Node の確認

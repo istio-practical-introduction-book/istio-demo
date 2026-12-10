@@ -38,22 +38,10 @@ mysql> SHOW DATABASES;
 +--------------------+
 ```
 
-2. Namespace を作成します。`.metadata` キーにサービスメッシュの管理下であるリビジョンラベルを設定しています。
+3. Namespace を作成します。`.metadata` キーにサービスメッシュの管理下であるリビジョンラベルを設定しています。
 
 ```bash:ターミナル
 kubectl apply --server-side -f chapter-05/shared/namespace.yaml
-```
-
-3. Bookinfo アプリケーションを作成します。
-
-```bash:ターミナル
-helmfile -f bookinfo-app/details-app/helmfile.yaml apply --set trafficManagement.enabled=true
-
-helmfile -f bookinfo-app/productpage-app/helmfile.yaml apply --set env.loggedIn=true
-
-helmfile -f bookinfo-app/ratings-app/helmfile.yaml apply
-
-helmfile -f bookinfo-app/reviews-app/helmfile.yaml apply --set trafficManagement.enabled=true
 ```
 
 4. Istiod コントロールプレーンを作成します。
@@ -92,10 +80,16 @@ helmfile -f chapter-05/bookinfo-app/ratings-istio/helmfile.only-v3.yaml apply
 helmfile -f chapter-05/bookinfo-app/reviews-istio/helmfile.only-v4.yaml apply
 ```
 
-8. Kubernetes Pod をロールアウトし、Bookinfo アプリケーションの Pod に `istio-proxy` をインジェクションします。
+8. Bookinfo アプリケーションを作成します。
 
 ```bash:ターミナル
-kubectl rollout restart deployment -n bookinfo
+helmfile -f bookinfo-app/details-app/helmfile.yaml apply --set trafficManagement.enabled=true
+
+helmfile -f bookinfo-app/productpage-app/helmfile.yaml apply --set env.loggedIn=true
+
+helmfile -f bookinfo-app/ratings-app/helmfile.yaml apply
+
+helmfile -f bookinfo-app/reviews-app/helmfile.yaml apply --set trafficManagement.enabled=true
 ```
 
 9. Prometheus を作成します。
@@ -122,7 +116,13 @@ helmfile -f chapter-05/grafana/grafana/helmfile.yaml apply
 helmfile -f chapter-05/kiali/helmfile.yaml apply
 ```
 
-13. Prometheus、Grafana、Kiali のダッシュボードに接続します。ブラウザから、Prometheus (`http://localhost:20001`) 、Grafana (`http://localhost:8000`) 、Kiali (`http://localhost:20001`) に接続します。
+13. Pod の起動を待ちます。
+
+```bash:ターミナル
+kubectl wait --for=condition=Ready pod --all -A --timeout=10m
+```
+
+14. Prometheus、Grafana、Kiali のダッシュボードに接続します。ブラウザから、Prometheus (`http://localhost:9090`) 、Grafana (`http://localhost:3000`) 、Kiali (`http://localhost:20001`) に接続します。
 
 ```bash:ターミナル
 kubectl port-forward svc/prometheus-server -n prometheus 9090:9090 & \
@@ -130,7 +130,7 @@ kubectl port-forward svc/prometheus-server -n prometheus 9090:9090 & \
   kubectl port-forward svc/kiali 20001:20001 -n istio-system
 ```
 
-14. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続します。
+15. `http://localhost:9080/productpage?u=normal` から、Bookinfo アプリケーションに接続します。
 
 ```bash:ターミナル
 kubectl port-forward svc/istio-ingressgateway -n istio-ingress 9080:9080
@@ -151,7 +151,7 @@ minikube delete --profile istio-demo
 2. `kubectl port-forward` コマンドのプロセスを明示的に終了します。
 
 ```bash:ターミナル
-pkill kubectl -9
+pkill -f "kubectl port-forward"
 ```
 
 3. docker コンテナを削除します。

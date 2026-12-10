@@ -1,12 +1,11 @@
 repositories:
   - name: istio
-    url: https://istio-release.storage.googleapis.com/charts
+    url: https://blob.istio.io/istio-release/charts
 
 releases:
   - name: istio-cni
     chart: istio/cni
     version: 1.30.0
     namespace: kube-system
-    atomic: true
     values:
       - values.yaml

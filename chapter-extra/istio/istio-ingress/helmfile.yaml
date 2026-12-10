@@ -1,6 +1,5 @@
 releases:
-  - name: istio-ingress
-    chart: chart
+  - name: istio-ingressgateway-istio
+    chart: istio-ingressgateway-istio
     version: 1.0.0
     namespace: istio-ingress
-    atomic: true

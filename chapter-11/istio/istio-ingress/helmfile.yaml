@@ -1,17 +1,15 @@
 repositories:
   - name: istio
-    url: https://istio-release.storage.googleapis.com/charts
+    url: https://blob.istio.io/istio-release/charts
 
 releases:
-  - name: istio-ingressgateway-extra
-    chart: extra
+  - name: istio-ingressgateway-istio
+    chart: istio-ingressgateway-istio
     version: 1.0.0
     namespace: istio-ingress
-    atomic: true
   - name: istio-ingressgateway
     chart: istio/gateway
     version: 1.30.0
     namespace: istio-ingress
-    atomic: true
     values:
       - values.yaml

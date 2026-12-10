@@ -19,6 +19,8 @@ spec:
   trafficPolicy:
 {{- if eq .Values.circuitBreaker.byConnectionPool.enabled true }}
     connectionPool:
+      tcp:
+        maxConnections: 1
       http:
         http1MaxPendingRequests: 3
         maxRequestsPerConnection: 3

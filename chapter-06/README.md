@@ -44,19 +44,7 @@ mysql> SHOW DATABASES;
 kubectl apply --server-side -f chapter-06/shared/namespace.yaml
 ```
 
-4. Bookinfo アプリケーションを作成します。
-
-```bash:ターミナル
-helmfile -f bookinfo-app/details-app/helmfile.yaml apply
-
-helmfile -f bookinfo-app/productpage-app/helmfile.yaml apply --set env.loggedIn=true
-
-helmfile -f bookinfo-app/ratings-app/helmfile.yaml apply
-
-helmfile -f bookinfo-app/reviews-app/helmfile.yaml apply
-```
-
-5. Istiod コントロールプレーンを作成します。
+4. Istiod コントロールプレーンを作成します。
 
 ```bash:ターミナル
 helmfile -f chapter-06/istio/istio-base/helmfile.yaml apply
@@ -64,19 +52,19 @@ helmfile -f chapter-06/istio/istio-base/helmfile.yaml apply
 helmfile -f chapter-06/istio/istio-istiod/helmfile.yaml apply
 ```
 
-6. Istio IngressGateway を作成します。
+5. Istio IngressGateway を作成します。
 
 ```bash:ターミナル
 helmfile -f chapter-06/istio/istio-ingress/helmfile.yaml apply
 ```
 
-7. Istio EgressGateway を作成します。
+6. Istio EgressGateway を作成します。
 
 ```bash:ターミナル
 helmfile -f chapter-06/istio/istio-egress/helmfile.yaml apply
 ```
 
-8. Istio リソースを作成します。
+7. Istio リソースを作成します。
 
 ```bash:ターミナル
 helmfile -f chapter-06/bookinfo-app/mysql-istio/helmfile.yaml apply
@@ -90,39 +78,53 @@ helmfile -f chapter-06/bookinfo-app/productpage-istio/helmfile.yaml apply
 helmfile -f chapter-06/bookinfo-app/ratings-istio/helmfile.yaml apply
 
 helmfile -f chapter-06/bookinfo-app/reviews-istio/helmfile.yaml apply
+
+helmfile -f chapter-06/bookinfo-app/shared-istio/helmfile.yaml apply
 ```
 
-9. Kubernetes Pod をロールアウトし、Bookinfo アプリケーションの Pod に `istio-proxy` をインジェクションします。
+8. Bookinfo アプリケーションを作成します。
 
 ```bash:ターミナル
-kubectl rollout restart deployment -n bookinfo
+helmfile -f bookinfo-app/details-app/helmfile.yaml apply
+
+helmfile -f bookinfo-app/productpage-app/helmfile.yaml apply --set env.loggedIn=true
+
+helmfile -f bookinfo-app/ratings-app/helmfile.yaml apply
+
+helmfile -f bookinfo-app/reviews-app/helmfile.yaml apply
 ```
 
-10. Prometheus を作成します。
+9. Prometheus を作成します。
 
 ```bash:ターミナル
 helmfile -f chapter-06/prometheus/helmfile.yaml apply
 ```
 
-11. Kubernetes Metrics Server を作成します。
+10. Kubernetes Metrics Server を作成します。
 
 ```bash:ターミナル
 helmfile -f chapter-06/metrics-server/helmfile.yaml apply
 ```
 
-12. Grafana を作成します。
+11. Grafana を作成します。
 
 ```bash:ターミナル
 helmfile -f chapter-06/grafana/grafana/helmfile.yaml apply
 ```
 
-13. Kiali を作成します。
+12. Kiali を作成します。
 
 ```bash:ターミナル
 helmfile -f chapter-06/kiali/helmfile.yaml apply
 ```
 
-14. Prometheus、Grafana、Kiali のダッシュボードに接続します。ブラウザから、Prometheus (`http://localhost:20001`) 、Grafana (`http://localhost:8000`) 、Kiali (`http://localhost:20001`) に接続します。
+13. Pod の起動を待ちます。
+
+```bash:ターミナル
+kubectl wait --for=condition=Ready pod --all -A --timeout=10m
+```
+
+14. Prometheus、Grafana、Kiali のダッシュボードに接続します。ブラウザから、Prometheus (`http://localhost:9090`) 、Grafana (`http://localhost:3000`) 、Kiali (`http://localhost:20001`) に接続します。
 
 ```bash:ターミナル
 kubectl port-forward svc/prometheus-server -n prometheus 9090:9090 & \
@@ -151,7 +153,7 @@ minikube delete --profile istio-demo
 2. `kubectl port-forward` コマンドのプロセスを明示的に終了します。
 
 ```bash:ターミナル
-pkill kubectl -9
+pkill -f "kubectl port-forward"
 ```
 
 3. docker コンテナを削除します。
