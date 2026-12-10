@@ -2,7 +2,7 @@
 
 set -e
 
-echo "Starting setup for Chapter 1..."
+echo "Starting setup for Preface..."
 
 # ほかのクラスターを操作しないように、kubectl のコンテキストが Minikube であることを確認する
 if [ "$(kubectl config current-context)" != "istio-demo" ]; then
@@ -43,5 +43,5 @@ helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply
 echo "Waiting for Pods to be ready..."
 kubectl wait --for=condition=Ready pod --all -A --timeout=10m
 
-echo "Setup Chapter 1 completed successfully!"
+echo "Setup Preface completed successfully!"
 exit 0

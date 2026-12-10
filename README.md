@@ -6,10 +6,8 @@ Istio をデモンストレーションする。
 
 ## 章の構成
 
-- [1章](./chapter-00/README.md)
+- [まえがき](./chapter-00/README.md)
 - [2章](./chapter-02/README.md)
-- [3章](./chapter-03/README.md)
-- [4章](./chapter-04/README.md)
 - [5章](./chapter-05/README.md)
 - [6章](./chapter-06/README.md)
 - [7章](./chapter-07/README.md)
@@ -17,7 +15,7 @@ Istio をデモンストレーションする。
 - [9章](./chapter-09/README.md)
 - [10章](./chapter-10/README.md)
 - [11章](./chapter-11/README.md)
-- [おまけ](./chapter-extra/README.md)
+- [付録](./chapter-extra/README.md)
 
 ## 始める
 
