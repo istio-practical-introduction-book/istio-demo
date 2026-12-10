@@ -74,4 +74,10 @@ minikube delete --profile istio-demo
 pkill -f "kubectl port-forward"
 ```
 
-3. ほかの章を実践する前に、[Kubernetesクラスターのセットアップ手順](../README.md) をあらためて実施する。
+3. docker コンテナを削除する。
+
+```bash:ターミナル
+docker compose -f databases/docker-compose.yaml down --volumes --remove-orphans
+```
+
+4. ほかの章を実践する前に、[Kubernetesクラスターのセットアップ手順](../README.md) をあらためて実施する。
