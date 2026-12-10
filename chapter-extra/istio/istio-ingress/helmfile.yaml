@@ -3,4 +3,3 @@ releases:
     chart: istio-ingressgateway-istio
     version: 1.0.0
     namespace: istio-ingress
-    atomic: true

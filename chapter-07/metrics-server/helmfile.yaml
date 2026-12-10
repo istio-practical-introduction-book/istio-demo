@@ -7,6 +7,5 @@ releases:
     chart: metrics-server/metrics-server
     version: 3.13.0
     namespace: kube-system
-    atomic: true
     values:
       - values.yaml

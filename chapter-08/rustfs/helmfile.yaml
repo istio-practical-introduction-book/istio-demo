@@ -7,6 +7,5 @@ releases:
     chart: rustfs/rustfs
     version: 1.0.7
     namespace: rustfs
-    atomic: true
     values:
       - values.yaml

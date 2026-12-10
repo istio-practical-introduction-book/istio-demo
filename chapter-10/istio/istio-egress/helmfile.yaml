@@ -7,11 +7,9 @@ releases:
     chart: istio-egressgateway-istio
     version: 1.0.0
     namespace: istio-egress
-    atomic: true
   - name: istio-egressgateway
     chart: istio/gateway
     version: 1.30.0
     namespace: istio-egress
-    atomic: true
     values:
       - values.yaml

@@ -7,6 +7,5 @@ releases:
     chart: grafana/loki
     version: 7.0.0
     namespace: grafana-loki
-    atomic: true
     values:
       - values.yaml

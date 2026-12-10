@@ -7,6 +7,5 @@ releases:
     chart: istio/ztunnel
     version: 1.30.0
     namespace: bookinfo
-    atomic: true
     values:
       - values.yaml

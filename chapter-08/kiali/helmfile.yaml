@@ -7,6 +7,5 @@ releases:
     chart: kiali/kiali-server
     version: 2.25.0
     namespace: istio-system
-    atomic: true
     values:
       - values.yaml
