@@ -59,15 +59,15 @@ helmfile -f chapter-05/istio/istio-egress/helmfile.yaml apply
 ```bash:ターミナル
 helmfile -f chapter-05/bookinfo-app/mysql-istio/helmfile.yaml apply
 
-helmfile -f chapter-05/bookinfo-app/details-istio/helmfile.yaml apply
+helmfile -f chapter-05/bookinfo-app/details-istio/helmfile.only-v3.yaml apply
 
 helmfile -f chapter-05/bookinfo-app/googleapis-istio/helmfile.yaml apply
 
-helmfile -f chapter-05/bookinfo-app/productpage-istio/helmfile.yaml apply
+helmfile -f chapter-05/bookinfo-app/productpage-istio/helmfile.only-v2.yaml apply
 
-helmfile -f chapter-05/bookinfo-app/ratings-istio/helmfile.yaml apply
+helmfile -f chapter-05/bookinfo-app/ratings-istio/helmfile.only-v3.yaml apply
 
-helmfile -f chapter-05/bookinfo-app/reviews-istio/helmfile.yaml apply
+helmfile -f chapter-05/bookinfo-app/reviews-istio/helmfile.only-v4.yaml apply
 ```
 
 8. Bookinfo アプリケーションを作成する。
