@@ -211,7 +211,7 @@ minikube delete --profile istio-demo
 2. `kubectl port-forward` コマンドのプロセスを明示的に終了する。
 
 ```bash:ターミナル
-pkill kubectl -9
+pkill -f "kubectl port-forward"
 ```
 
 3. docker コンテナを削除する。

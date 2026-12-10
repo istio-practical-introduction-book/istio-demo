@@ -126,4 +126,10 @@ kubectl port-forward svc/istio-ingress-istio -n istio-ingress 9080:9080
 minikube delete --profile istio-demo
 ```
 
-2. ほかの章を実践する前に、[Kubernetesクラスターのセットアップ手順](../README.md) をあらためて実施する。
+2. `kubectl port-forward` コマンドのプロセスを明示的に終了する。
+
+```bash:ターミナル
+pkill -f "kubectl port-forward"
+```
+
+3. ほかの章を実践する前に、[Kubernetesクラスターのセットアップ手順](../README.md) をあらためて実施する。
