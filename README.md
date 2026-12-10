@@ -38,14 +38,24 @@ $ mise install
 $ mise exec -- helm plugin install https://github.com/databus23/helm-diff --version v3.15.7 --verify=false
 ```
 
-### Kubernetesクラスターのセットアップ
+### Kubernetes クラスターのセットアップ
 
 1. Docker Desktop の[リソース](https://docs.docker.com/desktop/settings-and-maintenance/settings/#resources) で、以下を設定します。
 
 - パフォーマンスを最適化するために、最新の Docker Desktop を使用します。
 - ハードウェアリソースの割り当てで、CPU を `6` コア以上、メモリを `10`GB 以上（Minikube への割当量以上）にします。
 
-2. Minikube を使用して、Kubernetes クラスターを作成します。
+2. Kubernetes クラスターを作り直してもコンテナイメージを取得し直さずに済むように、ホストにイメージのキャッシュを起動します。
+
+```bash:ターミナル
+cd registry-cache
+
+docker compose up -d
+
+cd ..
+```
+
+3. Minikube を使用して、Kubernetes クラスターを作成します。
 
 ```bash:ターミナル
 # バージョン
@@ -71,7 +81,7 @@ minikube start \
   --memory ${MEMORY}
 ```
 
-3. kubectl のコンテキストが Minikube であることを確認します。
+4. kubectl のコンテキストが Minikube であることを確認します。
 
 ```bash:ターミナル
 kubectl config use-context istio-demo
@@ -80,13 +90,31 @@ kubectl config current-context
 istio-demo
 ```
 
-4. コントロールプレーン Node の CPU の重みを上げます。CPU の取り合いになっても、kube-apiserver や etcd が応答できるようにします。
+5. Node がイメージのキャッシュからイメージを取得するように、各 Node にキャッシュの設定をコピーします。
+
+```bash:ターミナル
+docker cp registry-cache/certs.d/. istio-demo:/etc/containerd/certs.d
+
+docker cp registry-cache/certs.d/. istio-demo-m02:/etc/containerd/certs.d
+
+docker cp registry-cache/certs.d/. istio-demo-m03:/etc/containerd/certs.d
+
+docker cp registry-cache/certs.d/. istio-demo-m04:/etc/containerd/certs.d
+
+docker cp registry-cache/certs.d/. istio-demo-m05:/etc/containerd/certs.d
+
+docker cp registry-cache/certs.d/. istio-demo-m06:/etc/containerd/certs.d
+
+docker cp registry-cache/certs.d/. istio-demo-m07:/etc/containerd/certs.d
+```
+
+6. コントロールプレーン Node の CPU の重みを上げます。CPU の取り合いになっても、kube-apiserver や etcd が応答できるようにします。
 
 ```
 docker update --cpu-shares 4096 istio-demo
 ```
 
-5. ワーカーNode に Node グループを表すラベルを設定します。
+7. ワーカーNode に Node グループを表すラベルを設定します。
 
 ```bash:ターミナル
 # istio-demo-m02 (app Node 1)
@@ -114,7 +142,7 @@ kubectl label node istio-demo-m07 node.kubernetes.io/nodegroup=system --overwrit
   && kubectl label node istio-demo-m07 node-role.kubernetes.io/worker=worker --overwrite
 ```
 
-6. Node を確認します。
+8. Node を確認します。
 
 ```bash:ターミナル
 kubectl get nodes -L node.kubernetes.io/nodegroup
@@ -126,4 +154,16 @@ istio-demo-m04   Ready    worker          42h   v1.32.0
 istio-demo-m05   Ready    worker          42h   v1.32.0
 istio-demo-m06   Ready    worker          42h   v1.32.0
 istio-demo-m07   Ready    worker          42h   v1.32.0
+```
+
+### Kubernetes クラスターの掃除
+
+すべての章が終わったら、イメージのキャッシュと、キャッシュに保存したイメージを削除します。
+
+```bash:ターミナル
+cd registry-cache
+
+docker compose down --volumes
+
+cd ..
 ```

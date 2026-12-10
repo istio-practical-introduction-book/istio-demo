@@ -1,0 +1,4 @@
+server = "https://gcr.io"
+
+[host."http://host.minikube.internal:5005"]
+  capabilities = ["pull", "resolve"]

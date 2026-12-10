@@ -1,0 +1,4 @@
+server = "https://registry-1.docker.io"
+
+[host."http://host.minikube.internal:5001"]
+  capabilities = ["pull", "resolve"]

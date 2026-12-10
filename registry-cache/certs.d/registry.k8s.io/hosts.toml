@@ -1,0 +1,4 @@
+server = "https://registry.k8s.io"
+
+[host."http://host.minikube.internal:5004"]
+  capabilities = ["pull", "resolve"]

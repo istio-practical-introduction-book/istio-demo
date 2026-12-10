@@ -1,0 +1,4 @@
+server = "https://quay.io"
+
+[host."http://host.minikube.internal:5002"]
+  capabilities = ["pull", "resolve"]

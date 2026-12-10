@@ -15,6 +15,11 @@ if ! mise exec -- helm plugin list | grep -q '^diff[[:space:]]'; then
   mise exec -- helm plugin install https://github.com/databus23/helm-diff --version "v${HELM_DIFF_VERSION}" --verify=false
 fi
 
+echo "イメージのキャッシュを起動します"
+cd registry-cache
+docker compose up -d
+cd ..
+
 echo "Minikube を起動します"
 
 # バージョン
@@ -42,6 +47,11 @@ minikube start \
 
 # kubectl のコンテキストを Minikube に切り替え、ほかのクラスターを操作しないようにする
 kubectl config use-context istio-demo
+
+echo "Node がイメージのキャッシュを使うように設定します"
+for node in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do
+  docker cp registry-cache/certs.d/. "${node}:/etc/containerd/certs.d"
+done
 
 # CPU の取り合いでも kube-apiserver や etcd が応答できるように、コントロールプレーン Node の CPU の重みを上げる
 docker update --cpu-shares 4096 istio-demo
