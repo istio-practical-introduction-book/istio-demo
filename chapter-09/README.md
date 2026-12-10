@@ -142,24 +142,12 @@ kubectl port-forward svc/istio-ingressgateway -n istio-ingress 8080:8080 9080:90
 
 書籍の９章を参照してください。
 
-## 掃除
+## クリーンアップ
 
-1. Minikube を削除します。
-
-```bash:ターミナル
-minikube delete --profile istio-demo
-```
-
-2. `kubectl port-forward` コマンドのプロセスを明示的に終了します。
+リポジトリのルートで次のコマンドを実行してください。
 
 ```bash:ターミナル
-pkill -f "kubectl port-forward"
+./chapter-09/cleanup.sh
 ```
 
-3. docker コンテナを削除します。
-
-```bash:ターミナル
-docker compose -f databases/docker-compose.yaml down --volumes --remove-orphans
-```
-
-4. ほかの章を実践する前に、[Kubernetesクラスターのセットアップ手順](../README.md) をあらためて実施します。
+ほかの章を実践する前に、[Kubernetesクラスターのセットアップ手順](../README.md) をあらためて実施します。

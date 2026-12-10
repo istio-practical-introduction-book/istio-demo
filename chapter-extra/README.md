@@ -128,24 +128,12 @@ kubectl port-forward svc/prometheus-server -n prometheus 9090:9090 & \
 kubectl port-forward svc/istio-ingress-istio -n istio-ingress 9080:9080
 ```
 
-## 掃除
+## クリーンアップ
 
-1. Minikube を削除します。
-
-```bash:ターミナル
-minikube delete --profile istio-demo
-```
-
-2. `kubectl port-forward` コマンドのプロセスを明示的に終了します。
+リポジトリのルートで次のコマンドを実行してください。
 
 ```bash:ターミナル
-pkill -f "kubectl port-forward"
+./chapter-extra/cleanup.sh
 ```
 
-3. docker コンテナを削除します。
-
-```bash:ターミナル
-docker compose -f databases/docker-compose.yaml down --volumes --remove-orphans
-```
-
-4. ほかの章を実践する前に、[Kubernetesクラスターのセットアップ手順](../README.md) をあらためて実施します。
+ほかの章を実践する前に、[Kubernetesクラスターのセットアップ手順](../README.md) をあらためて実施します。
