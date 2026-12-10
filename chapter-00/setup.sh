@@ -20,10 +20,10 @@ kubectl apply --server-side -f chapter-00/shared/namespace.yaml
 
 # Bookinfo アプリケーションの作成
 echo "Deploying Bookinfo application..."
-helmfile -f bookinfo-app/details/helmfile.yaml apply
-helmfile -f bookinfo-app/productpage/helmfile.yaml apply --set env.loggedIn=true
-helmfile -f bookinfo-app/ratings/helmfile.yaml apply
-helmfile -f bookinfo-app/reviews/helmfile.yaml apply
+helmfile -f bookinfo-app/details/helmfile.yaml apply --skip-diff-on-install
+helmfile -f bookinfo-app/productpage/helmfile.yaml apply --skip-diff-on-install --set env.loggedIn=true
+helmfile -f bookinfo-app/ratings/helmfile.yaml apply --skip-diff-on-install
+helmfile -f bookinfo-app/reviews/helmfile.yaml apply --skip-diff-on-install
 
 # Gateway API のカスタムリソース定義の作成
 echo "Deploying Gateway API CRDs..."
@@ -33,11 +33,11 @@ kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/re
 # Nginx Gateway Controller の作成
 echo "Deploying Nginx Gateway Controller..."
 kubectl apply --server-side -f https://raw.githubusercontent.com/nginx/nginx-gateway-fabric/v2.6.3/deploy/crds.yaml
-helmfile -f chapter-00/nginx/helmfile.yaml apply
+helmfile -f chapter-00/nginx/helmfile.yaml apply --skip-diff-on-install
 
 # HTTPRoute の作成
 echo "Deploying HTTPRoute..."
-helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply
+helmfile -f chapter-00/bookinfo-app/productpage-nginx/helmfile.yaml apply --skip-diff-on-install
 
 # Pod の起動の待機
 echo "Waiting for Pods to be ready..."

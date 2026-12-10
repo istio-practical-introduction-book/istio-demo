@@ -20,49 +20,49 @@ kubectl apply --server-side -f chapter-06/shared/namespace.yaml
 
 # Istiod コントロールプレーンの作成
 echo "Deploying Istiod control plane..."
-helmfile -f chapter-06/istio/istio-base/helmfile.yaml apply
-helmfile -f chapter-06/istio/istio-istiod/helmfile.yaml apply
+helmfile -f chapter-06/istio/istio-base/helmfile.yaml apply --skip-diff-on-install
+helmfile -f chapter-06/istio/istio-istiod/helmfile.yaml apply --skip-diff-on-install
 
 # Istio IngressGateway の作成
 echo "Deploying Istio IngressGateway..."
-helmfile -f chapter-06/istio/istio-ingress/helmfile.yaml apply
+helmfile -f chapter-06/istio/istio-ingress/helmfile.yaml apply --skip-diff-on-install
 
 # Istio EgressGateway の作成
 echo "Deploying Istio EgressGateway..."
-helmfile -f chapter-06/istio/istio-egress/helmfile.yaml apply
+helmfile -f chapter-06/istio/istio-egress/helmfile.yaml apply --skip-diff-on-install
 
 # Istio リソースの作成
 echo "Deploying Istio resources..."
-helmfile -f chapter-06/bookinfo-app/mysql-istio/helmfile.yaml apply
-helmfile -f chapter-06/bookinfo-app/details-istio/helmfile.yaml apply
-helmfile -f chapter-06/bookinfo-app/googleapis-istio/helmfile.yaml apply
-helmfile -f chapter-06/bookinfo-app/productpage-istio/helmfile.yaml apply
-helmfile -f chapter-06/bookinfo-app/ratings-istio/helmfile.yaml apply
-helmfile -f chapter-06/bookinfo-app/reviews-istio/helmfile.yaml apply
-helmfile -f chapter-06/bookinfo-app/shared-istio/helmfile.yaml apply
+helmfile -f chapter-06/bookinfo-app/mysql-istio/helmfile.yaml apply --skip-diff-on-install
+helmfile -f chapter-06/bookinfo-app/details-istio/helmfile.yaml apply --skip-diff-on-install
+helmfile -f chapter-06/bookinfo-app/googleapis-istio/helmfile.yaml apply --skip-diff-on-install
+helmfile -f chapter-06/bookinfo-app/productpage-istio/helmfile.yaml apply --skip-diff-on-install
+helmfile -f chapter-06/bookinfo-app/ratings-istio/helmfile.yaml apply --skip-diff-on-install
+helmfile -f chapter-06/bookinfo-app/reviews-istio/helmfile.yaml apply --skip-diff-on-install
+helmfile -f chapter-06/bookinfo-app/shared-istio/helmfile.yaml apply --skip-diff-on-install
 
 # Bookinfo アプリケーションの作成
 echo "Deploying Bookinfo application..."
-helmfile -f bookinfo-app/details/helmfile.yaml apply
-helmfile -f bookinfo-app/productpage/helmfile.yaml apply --set env.loggedIn=true
-helmfile -f bookinfo-app/ratings/helmfile.yaml apply
-helmfile -f bookinfo-app/reviews/helmfile.yaml apply
+helmfile -f bookinfo-app/details/helmfile.yaml apply --skip-diff-on-install
+helmfile -f bookinfo-app/productpage/helmfile.yaml apply --skip-diff-on-install --set env.loggedIn=true
+helmfile -f bookinfo-app/ratings/helmfile.yaml apply --skip-diff-on-install
+helmfile -f bookinfo-app/reviews/helmfile.yaml apply --skip-diff-on-install
 
 # Prometheus の作成
 echo "Deploying Prometheus..."
-helmfile -f chapter-06/prometheus/helmfile.yaml apply
+helmfile -f chapter-06/prometheus/helmfile.yaml apply --skip-diff-on-install
 
 # metrics-server の作成
 echo "Deploying metrics-server..."
-helmfile -f chapter-06/metrics-server/helmfile.yaml apply
+helmfile -f chapter-06/metrics-server/helmfile.yaml apply --skip-diff-on-install
 
 # Grafana の作成
 echo "Deploying Grafana..."
-helmfile -f chapter-06/grafana/grafana/helmfile.yaml apply
+helmfile -f chapter-06/grafana/grafana/helmfile.yaml apply --skip-diff-on-install
 
 # Kiali の作成
 echo "Deploying Kiali..."
-helmfile -f chapter-06/kiali/helmfile.yaml apply
+helmfile -f chapter-06/kiali/helmfile.yaml apply --skip-diff-on-install
 
 # Pod の起動の待機
 echo "Waiting for Pods to be ready..."
