@@ -76,6 +76,7 @@ meshConfig:
             downstream_transport_failure_reason: '%DOWNSTREAM_TRANSPORT_FAILURE_REASON%'
             duration: '%DURATION%'
             grpc_status: '%GRPC_STATUS(CAMEL_STRING)%'
+            is_envoy_overloaded: '%RESP(X-ENVOY-OVERLOADED)%'
             level: 'info'
             message: 'Communication received successfully'
             method: '%REQ(:METHOD)%'
