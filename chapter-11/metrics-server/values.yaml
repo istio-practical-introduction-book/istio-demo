@@ -15,7 +15,7 @@ defaultArgs:
   - --metric-resolution=60s
   - --kubelet-insecure-tls
 
-replicas: 2
+replicas: 1
 
 resources:
   requests:
