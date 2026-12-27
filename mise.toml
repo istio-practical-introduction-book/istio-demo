@@ -2,5 +2,5 @@
 helm = '4.2.0'
 helmfile = '1.5.2'
 istioctl = '1.30.0'
-kubectl = '1.36.1'
-minikube = '1.38.1'
+kubectl = '1.36.8'
+minikube = '1.39.0'

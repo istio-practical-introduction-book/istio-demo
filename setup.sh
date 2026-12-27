@@ -23,7 +23,7 @@ cd ..
 echo "Minikube を起動します"
 
 # バージョン
-KUBERNETES_VERSION=1.35.1
+KUBERNETES_VERSION=1.36.8
 
 # コントロールプレーンを含む Node 数
 NODE_COUNT=7
