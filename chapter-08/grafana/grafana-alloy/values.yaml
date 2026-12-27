@@ -3,6 +3,11 @@ alloy:
     content: |-
       discovery.kubernetes "pod" {
         role = "pod"
+
+        selectors {
+          role  = "pod"
+          field = "spec.nodeName=" + sys.env("K8S_NODE_NAME")
+        }
       }
 
       discovery.relabel "pod_logs" {
