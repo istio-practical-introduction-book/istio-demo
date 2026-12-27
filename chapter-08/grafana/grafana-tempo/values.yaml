@@ -11,6 +11,8 @@ affinity:
 replicas: 1
 
 tempo:
+  streamOverHttpEnabled: true
+  memBallastSizeMbs: 0
   resources:
     requests:
       cpu: 50m
